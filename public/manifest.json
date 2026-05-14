@@ -1,0 +1,17 @@
+{
+  "name": "LuxeBus VIP",
+  "short_name": "LuxeBus",
+  "description": "Premium 9-Passenger Luxury Minibus Booking Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#eab308",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

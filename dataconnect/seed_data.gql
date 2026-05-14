@@ -1,0 +1,44 @@
+mutation SeedBusBookingData @transaction @auth(level: PUBLIC, insecureReason: "This is a seed data mutation for initial setup, it is safe to expose to the public.") {
+  user1: user_insert(data: {
+    id: "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    displayName: "John Doe",
+    email: "john.doe@example.com",
+    createdAt: "2023-10-26T10:00:00Z",
+    phoneNumber: "123-456-7890"
+  })
+  user2: user_insert(data: {
+    id: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+    displayName: "Jane Smith",
+    email: "jane.smith@example.com",
+    createdAt: "2023-10-26T10:05:00Z"
+  })
+  service1: service_insert(data: {
+    id: "1a2b3c4d-5e6f-7890-1234-567890abcdef",
+    name: "Morning Commute Bus",
+    description: "Reliable bus service for morning commuters.",
+    price: 10.50,
+    createdAt: "2023-10-26T10:10:00Z",
+    duration: 60,
+    category: "Bus",
+    providerId: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+  })
+  availability1: availability_insert(data: {
+    id: "a0b1c2d3-e4f5-6789-0123-456789abcdef",
+    startTime: "2023-11-01T08:00:00Z",
+    endTime: "2023-11-01T09:00:00Z",
+    date: "2023-11-01",
+    createdAt: "2023-10-26T10:15:00Z",
+    maxCapacity: 50,
+    serviceId: "1a2b3c4d-5e6f-7890-1234-567890abcdef"
+  })
+  booking1: booking_insert(data: {
+    id: "d4c3b2a1-f6e5-9870-4321-fedcba987654",
+    bookingDate: "2023-11-01T08:00:00Z",
+    status: "Confirmed",
+    createdAt: "2023-10-26T10:20:00Z",
+    totalPrice: 10.50,
+    customerId: "f1e2d3c4-b5a6-0987-6543-210fedcba987",
+    serviceId: "1a2b3c4d-5e6f-7890-1234-567890abcdef",
+    availabilityId: "a0b1c2d3-e4f5-6789-0123-456789abcdef"
+  })
+}

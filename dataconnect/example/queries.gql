@@ -1,0 +1,13 @@
+mutation CreateService($name: String!, $description: String!, $price: Float!, $duration: Int, $category: String, $imageUrl: String) @auth(level: USER, insecureReason: "This operation allows logged-in users to create services for which they will be the provider.") {
+  service_insert(data: {
+    name: $name,
+    description: $description,
+    price: $price,
+    duration: $duration,
+    category: $category,
+    imageUrl: $imageUrl,
+    providerId_expr: "auth.uid"
+  }) {
+    id
+  }
+}

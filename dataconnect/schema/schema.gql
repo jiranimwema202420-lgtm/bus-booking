@@ -1,0 +1,39 @@
+type User @table {
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  photoUrl: String
+  phoneNumber: String
+  address: String
+}
+
+type Service @table {
+  name: String!
+  description: String!
+  price: Float!
+  createdAt: Timestamp!
+  duration: Int
+  category: String
+  imageUrl: String
+  provider: User
+}
+
+type Availability @table {
+  startTime: Timestamp!
+  endTime: Timestamp!
+  date: Date!
+  createdAt: Timestamp!
+  maxCapacity: Int
+  service: Service
+}
+
+type Booking @table {
+  bookingDate: Timestamp!
+  status: String!
+  createdAt: Timestamp!
+  notes: String
+  totalPrice: Float
+  customer: User
+  service: Service
+  availability: Availability
+}
